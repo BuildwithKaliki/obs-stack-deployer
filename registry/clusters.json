@@ -1,0 +1,40 @@
+{
+  "clusters": [
+    {
+      "name": "web-prod",
+      "region": "eu-west-1",
+      "env": "prod",
+      "tier": "prod",
+      "releases": ["prometheus", "grafana", "loki", "alertmanager"],
+      "extra_service_monitors": ["argocd", "airflow"],
+      "alert_channel": "#platform-oncall"
+    },
+    {
+      "name": "web-uat",
+      "region": "eu-west-1",
+      "env": "uat",
+      "tier": "nonprod",
+      "releases": ["prometheus", "grafana", "alertmanager"],
+      "extra_service_monitors": ["argocd"],
+      "alert_channel": "#platform-oncall"
+    },
+    {
+      "name": "api-prod",
+      "region": "us-east-1",
+      "env": "prod",
+      "tier": "prod",
+      "releases": ["prometheus", "grafana", "loki", "alertmanager"],
+      "extra_service_monitors": ["argocd", "airflow", "longhorn"],
+      "alert_channel": "#platform-oncall"
+    },
+    {
+      "name": "sandbox",
+      "region": "us-east-1",
+      "env": "dev",
+      "tier": "nonprod",
+      "releases": ["prometheus"],
+      "extra_service_monitors": [],
+      "alert_channel": "#dev-notify"
+    }
+  ]
+}
